@@ -61,7 +61,7 @@ export default function CateringWholesalePage() {
                 <article className={`${styles.offering} ${styles.reverse}`}>
                     <figure className={styles.photo}>
                         <Image
-                            src="/images/site/roastery/roaster-machine.webp"
+                            src="/images/site/roastery/roaster-machine.jpeg"
                             alt="Coffee beans roasting at What Coffee"
                             fill
                             sizes="(max-width: 800px) 100vw, 52vw"
