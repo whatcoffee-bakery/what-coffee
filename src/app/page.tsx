@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 
-import FactoryHero from "@/app/home/components/FactoryHero";
 import {
-    FactoryPeek,
+    FactoryProcess,
     FactoryStore,
     FeaturedProducts,
     WhoWeServe,
 } from "@/app/home/components/HomeWholesale";
-import Testimonials from "@/app/home/components/Testimonials";
 import OrderTerms from "@/components/wholesale/OrderTerms";
 import QuoteBand from "@/components/wholesale/QuoteBand";
+import WholesaleHero from "@/components/wholesale/WholesaleHero";
+import styles from "@/components/wholesale/Wholesale.module.css";
 import { absoluteUrl } from "@/config/site";
 
 export const metadata: Metadata = {
@@ -20,15 +22,36 @@ export const metadata: Metadata = {
 
 export default function Home() {
     return (
-        <>
-            <FactoryHero />
+        <div className={styles.page}>
+            <WholesaleHero
+                large
+                eyebrow="Wholesale bakery & roastery · Santa Clara"
+                title="Fresh pastries and coffee, baked for your business."
+                text="WhatCoffee is a bakery and coffee roasting factory. We supply hotels, offices and cafés with croissants, lunch boxes, holiday cookies and house-roasted coffee."
+                image="/images/wholesale/hero-trays.jpg"
+                imagePosition="center 60%"
+                facts={[
+                    { title: "Baked every morning", text: "In our own production kitchen" },
+                    { title: "Delivered daily", text: "Standing orders, $150 minimum" },
+                    { title: "Roasted in house", text: "Coffee from our own roastery" },
+                ]}
+            >
+                <div className={styles.actions}>
+                    <Link href="/contact#quote" className={styles.btn}>
+                        Request a quote
+                        <ArrowRight aria-hidden="true" />
+                    </Link>
+                    <Link href="/products" className={styles.btnGhost}>
+                        See our products
+                    </Link>
+                </div>
+            </WholesaleHero>
             <FeaturedProducts />
+            <FactoryProcess />
             <WhoWeServe />
-            <FactoryPeek />
             <OrderTerms />
             <QuoteBand />
             <FactoryStore />
-            <Testimonials />
-        </>
+        </div>
     );
 }

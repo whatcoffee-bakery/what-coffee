@@ -15,8 +15,8 @@ export const STORE_PHONES = [
 export const CONTACT_EMAIL = "contact@whatcoffeeandbakery.com";
 
 export const ORDER_TERMS = [
-    { label: "Minimum order", value: "$150 per delivery" },
-    { label: "Delivery", value: "Every day, fresh from our kitchen" },
-    { label: "Payment", value: "Net 15 from invoice" },
-    { label: "Custom orders", value: "Flavors, sizes and quantities made to order" },
+    { label: "Minimum order", value: "$150", detail: "per delivery" },
+    { label: "Delivery", value: "Daily", detail: "Fresh from our kitchen every morning" },
+    { label: "Payment", value: "Net 15", detail: "Invoiced, due within 15 days" },
+    { label: "Custom orders", value: "Made to order", detail: "Flavors, sizes and quantities" },
 ];

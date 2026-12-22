@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 
-import PageHeader from "@/components/PageHeader";
 import OrderTerms from "@/components/wholesale/OrderTerms";
+import ProductCard from "@/components/wholesale/ProductCard";
 import QuoteBand from "@/components/wholesale/QuoteBand";
+import WholesaleHero from "@/components/wholesale/WholesaleHero";
 import styles from "@/components/wholesale/Wholesale.module.css";
 import { absoluteUrl, SOCIAL_IMAGE } from "@/config/site";
 
@@ -29,56 +29,53 @@ export const metadata: Metadata = {
 
 export default function ProductsPage() {
     return (
-        <div>
-            <PageHeader
+        <div className={styles.page}>
+            <WholesaleHero
+                eyebrow="Wholesale products"
                 title="Baked fresh for hotels, offices and cafés."
-                subtitle="Wholesale products"
-                image="/images/wholesale/pastries-cover.jpg"
-                imagePosition="center 55%"
+                text="Everything here is made in our Santa Clara factory and delivered daily. Pricing depends on volume, so ask us for a quote and our current catalog."
+                image="/images/wholesale/hero-swirls.jpg"
+                imagePosition="center 50%"
             >
-                <p>
-                    Everything below is made in our Santa Clara factory and delivered daily. Pricing
-                    depends on volume, so ask us for a quote and our current catalog.
-                </p>
                 <div className={styles.actions}>
-                    <Link href="/contact#quote" className={styles.primaryButton}>
+                    <Link href="/contact#quote" className={styles.btn}>
                         Request pricing
                     </Link>
                 </div>
-            </PageHeader>
+            </WholesaleHero>
 
             <section className={styles.section} aria-labelledby="products-heading">
-                <p className={styles.eyebrow}>What we make</p>
-                <h2 id="products-heading" className={styles.heading}>
-                    Our wholesale range.
-                </h2>
-                <p className={styles.lead}>
-                    Hotels order lunch boxes, croissants and holiday cookies most. Custom flavors,
-                    sizes and packaging are available for standing orders and events.
-                </p>
-                <div className={styles.grid3}>
-                    {productCategories.map((category) => (
-                        <article key={category.id} id={category.id} className={styles.card}>
-                            <figure className={styles.cardPhoto}>
-                                <Image
-                                    src={category.image}
-                                    alt={category.imageAlt}
-                                    fill
-                                    sizes="(max-width: 560px) 100vw, (max-width: 980px) 50vw, 33vw"
-                                />
-                            </figure>
-                            <div className={styles.cardBody}>
-                                <h3>{category.name}</h3>
-                                <p>{category.description}</p>
-                                <ul className={styles.itemList}>
-                                    {category.items.map((item) => (
-                                        <li key={item}>{item}</li>
-                                    ))}
-                                </ul>
-                                {category.note && <p className={styles.note}>{category.note}</p>}
+                <div className={styles.container}>
+                    <div className={styles.sectionHead}>
+                        <div>
+                            <p className={styles.eyebrow}>What we make</p>
+                            <h2 id="products-heading" className={styles.heading}>
+                                Our wholesale range.
+                            </h2>
+                        </div>
+                        <p className={styles.lead}>
+                            Custom flavors, sizes and packaging are available for standing orders
+                            and events.
+                        </p>
+                    </div>
+                    <div className={styles.productGrid}>
+                        {productCategories.map((category) => (
+                            <ProductCard key={category.id} category={category} showItems />
+                        ))}
+                        <div className={styles.customCard}>
+                            <p className={styles.eyebrow}>Something else?</p>
+                            <h3>Need a custom item or a different size?</h3>
+                            <p>
+                                Tell us what your menu needs. We make custom flavors, mini sizes and
+                                event quantities to order.
+                            </p>
+                            <div className={styles.actions}>
+                                <Link href="/contact#quote" className={styles.btnLight}>
+                                    Ask our sales team
+                                </Link>
                             </div>
-                        </article>
-                    ))}
+                        </div>
+                    </div>
                 </div>
             </section>
 

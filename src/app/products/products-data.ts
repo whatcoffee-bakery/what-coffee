@@ -4,6 +4,7 @@ export interface ProductCategory {
     description: string;
     image: string;
     imageAlt: string;
+    imagePosition?: string;
     items: string[];
     note?: string;
     featured?: boolean;
