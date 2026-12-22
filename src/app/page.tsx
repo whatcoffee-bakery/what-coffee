@@ -28,8 +28,8 @@ export default function Home() {
                 eyebrow="Wholesale bakery & roastery · Santa Clara"
                 title="Fresh pastries and coffee, baked for your business."
                 text="WhatCoffee is a bakery and coffee roasting factory. We supply hotels, offices and cafés with croissants, lunch boxes, holiday cookies and house-roasted coffee."
-                image="/images/wholesale/hero-trays.jpg"
-                imagePosition="center 60%"
+                image="/images/wholesale/hero-products.jpg"
+                imagePosition="70% 50%"
                 facts={[
                     { title: "Baked every morning", text: "In our own production kitchen" },
                     { title: "Delivered daily", text: "Standing orders, $150 minimum" },

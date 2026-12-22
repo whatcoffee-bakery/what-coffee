@@ -182,7 +182,7 @@ export default function FactoryPage() {
                 </div>
             </section>
 
-            <QuoteBand image="/images/wholesale/butter-croissant.jpg" />
+            <QuoteBand image="/images/wholesale/studio-croissant.jpg" />
         </div>
     );
 }
