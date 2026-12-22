@@ -9,6 +9,16 @@ const nextConfig: NextConfig = {
                 destination: "https://www.whatcoffeeandbakery.com/:path*",
                 permanent: true,
             },
+            {
+                source: "/about",
+                destination: "/factory",
+                permanent: false,
+            },
+            {
+                source: "/catering-wholesale",
+                destination: "/products",
+                permanent: false,
+            },
         ];
     },
     images: {

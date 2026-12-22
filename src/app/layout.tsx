@@ -38,12 +38,18 @@ const craftyGirls = Crafty_Girls({
 export const metadata: Metadata = {
     metadataBase: new URL(SITE_URL),
     title: {
-        default: "What Coffee | Best Coffee Shop in Santa Clara",
-        template: "%s | What Coffee",
+        default: "WhatCoffee | Wholesale Bakery & Coffee Roaster in Santa Clara",
+        template: "%s | WhatCoffee",
     },
     description:
-        "Experience the perfect blend of atmosphere and aroma at What Coffee. Fresh roasted daily, artisan coffee, premium beans, and handcrafted pastries in Santa Clara.",
+        "WhatCoffee is a bakery and coffee roasting factory in Santa Clara supplying hotels, offices and cafés with croissants, lunch boxes, holiday cookies and house-roasted coffee, delivered daily.",
     keywords: [
+        "wholesale bakery",
+        "wholesale pastries Santa Clara",
+        "hotel bakery supplier",
+        "wholesale croissants",
+        "boxed lunch catering",
+        "coffee roaster Santa Clara",
         "coffee shop",
         "Santa Clara coffee",
         "artisan coffee",
@@ -56,26 +62,26 @@ export const metadata: Metadata = {
         "espresso",
         "bakery",
         "pastries",
-        "What Coffee",
+        "WhatCoffee",
     ],
-    authors: [{ name: "What Coffee" }],
-    creator: "What Coffee",
-    publisher: "What Coffee",
+    authors: [{ name: "WhatCoffee" }],
+    creator: "WhatCoffee",
+    publisher: "WhatCoffee",
     openGraph: {
         type: "website",
         locale: "en_US",
         url: SITE_URL,
-        siteName: "What Coffee",
-        title: "What Coffee | Best Coffee Shop in Santa Clara",
+        siteName: "WhatCoffee",
+        title: "WhatCoffee | Wholesale Bakery & Coffee Roaster in Santa Clara",
         description:
-            "Experience the perfect blend of atmosphere and aroma. Fresh roasted daily, artisan coffee, premium beans, and handcrafted pastries.",
+            "Croissants, lunch boxes, holiday cookies and house-roasted coffee for hotels, offices and cafés, baked and delivered daily from Santa Clara.",
         images: [SOCIAL_IMAGE],
     },
     twitter: {
         card: "summary_large_image",
-        title: "What Coffee | Best Coffee Shop in Santa Clara",
+        title: "WhatCoffee | Wholesale Bakery & Coffee Roaster in Santa Clara",
         description:
-            "Experience the perfect blend of atmosphere and aroma. Fresh roasted daily, artisan coffee, premium beans.",
+            "Croissants, lunch boxes, holiday cookies and house-roasted coffee for hotels, offices and cafés.",
         images: [SOCIAL_IMAGE.url],
     },
     robots: {
@@ -104,9 +110,11 @@ export default function RootLayout({
                     dangerouslySetInnerHTML={{
                         __html: JSON.stringify({
                             "@context": "https://schema.org",
-                            "@type": "CafeOrCoffeeShop",
+                            "@type": "Bakery",
                             "@id": absoluteUrl("/#business"),
-                            name: "What Coffee",
+                            name: "WhatCoffee",
+                            description:
+                                "Wholesale bakery and coffee roasting factory with a factory store in Santa Clara.",
                             image: absoluteUrl(
                                 "/images/site/interiors/coffee-santa-clara-main.jpeg"
                             ),
@@ -146,7 +154,7 @@ export default function RootLayout({
                                     closes: "19:00",
                                 },
                             ],
-                            servesCuisine: "Coffee",
+                            servesCuisine: ["Bakery", "Coffee"],
                             priceRange: "$",
                             acceptsReservations: false,
                             menu: absoluteUrl("/menu"),

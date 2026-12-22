@@ -18,17 +18,17 @@ const textRowStagger = 0.03;
 const curtainTextOverlapDelay = 0.24;
 
 const transitionCopyByPath: Record<string, string> = {
-    "/": "What Coffee",
+    "/": "WhatCoffee",
+    "/products": "Baked Fresh",
+    "/factory": "Our Factory",
     "/menu": "Take Your Pick",
-    "/catering-wholesale": "Catering",
-    "/about": "Our Story",
-    "/gallery": "Café Moments",
-    "/contact": "Come Say Hi",
+    "/gallery": "Fresh Moments",
+    "/contact": "Let's Talk",
 };
 
 const getTransitionCopy = (pathname: string) => {
     const normalizedPath = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
-    return transitionCopyByPath[normalizedPath] ?? "What Coffee";
+    return transitionCopyByPath[normalizedPath] ?? "WhatCoffee";
 };
 
 const panelVariants = {

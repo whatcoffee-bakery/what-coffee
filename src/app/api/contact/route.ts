@@ -23,7 +23,14 @@ interface ContactPayload {
     message?: string;
     honeypot?: string;
     recaptchaToken?: string;
+    company?: string;
+    phone?: string;
+    businessType?: string;
+    products?: string;
 }
+
+const OPTIONAL_FIELDS = ["company", "phone", "businessType", "products"] as const;
+const MAX_OPTIONAL_FIELD_LENGTH = 200;
 
 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -74,6 +81,19 @@ export async function POST(request: Request) {
     const name = body.name?.trim() ?? "";
     const email = body.email?.trim() ?? "";
     const message = body.message?.trim() ?? "";
+    const details = {
+        company: body.company?.trim() ?? "",
+        phone: body.phone?.trim() ?? "",
+        businessType: body.businessType?.trim() ?? "",
+        products: body.products?.trim() ?? "",
+    };
+
+    if (OPTIONAL_FIELDS.some((field) => details[field].length > MAX_OPTIONAL_FIELD_LENGTH)) {
+        return NextResponse.json(
+            { error: "Please keep company, phone, business type and products short." },
+            { status: 400 }
+        );
+    }
 
     // Validation
     if (!name || name.length < 2 || name.length > 120) {
@@ -110,8 +130,10 @@ export async function POST(request: Request) {
             from: CONTACT_FROM_EMAIL,
             to: [CONTACT_TO_EMAIL],
             replyTo: email,
-            subject: `New Contact Form Message from ${name}`,
-            html: generateEmailHtml({ name, email, message }),
+            subject: details.company
+                ? `New wholesale enquiry from ${name} (${details.company})`
+                : `New website enquiry from ${name}`,
+            html: generateEmailHtml({ name, email, message, ...details }),
         });
 
         if (error) {
@@ -173,10 +195,12 @@ function getPositiveInteger(value: string | undefined, fallback: number): number
 function isContactPayload(value: unknown): value is ContactPayload {
     if (!value || typeof value !== "object" || Array.isArray(value)) return false;
 
-    return ["name", "email", "message", "honeypot", "recaptchaToken"].every((field) => {
-        const fieldValue = (value as Record<string, unknown>)[field];
-        return fieldValue === undefined || typeof fieldValue === "string";
-    });
+    return ["name", "email", "message", "honeypot", "recaptchaToken", ...OPTIONAL_FIELDS].every(
+        (field) => {
+            const fieldValue = (value as Record<string, unknown>)[field];
+            return fieldValue === undefined || typeof fieldValue === "string";
+        }
+    );
 }
 
 async function parseRequestBody(request: Request): Promise<unknown> {
@@ -249,11 +273,32 @@ function generateEmailHtml({
     name,
     email,
     message,
+    company,
+    phone,
+    businessType,
+    products,
 }: {
     name: string;
     email: string;
     message: string;
+    company: string;
+    phone: string;
+    businessType: string;
+    products: string;
 }) {
+    const detailRows = [
+        ["Company", company],
+        ["Phone", phone],
+        ["Business type", businessType],
+        ["Products", products],
+    ]
+        .filter(([, value]) => value)
+        .map(
+            ([label, value]) =>
+                `<p style="margin: 8px 0;"><strong style="color: #374151;">${label}:</strong> <span style="color: #111827;">${escapeHtml(value)}</span></p>`
+        )
+        .join("");
+
     return `
     <!DOCTYPE html>
     <html>
@@ -263,11 +308,12 @@ function generateEmailHtml({
       </head>
       <body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; line-height: 1.6; color: #1f2937; max-width: 600px; margin: 0 auto; padding: 20px;">
         <div style="background-color: #f9fafb; border-radius: 8px; padding: 24px; border-left: 4px solid #ec814e;">
-          <h2 style="color: #111827; margin-top: 0; font-size: 24px;">New Contact Form Message</h2>
+          <h2 style="color: #111827; margin-top: 0; font-size: 24px;">New Website Enquiry</h2>
 
           <div style="background-color: white; padding: 20px; border-radius: 6px; margin-top: 16px;">
             <p style="margin: 8px 0;"><strong style="color: #374151;">Name:</strong> <span style="color: #111827;">${escapeHtml(name)}</span></p>
             <p style="margin: 8px 0;"><strong style="color: #374151;">Email:</strong> <a href="mailto:${escapeHtml(email)}" style="color: #ec814e; text-decoration: none;">${escapeHtml(email)}</a></p>
+            ${detailRows}
           </div>
 
           <div style="background-color: white; padding: 20px; border-radius: 6px; margin-top: 16px;">

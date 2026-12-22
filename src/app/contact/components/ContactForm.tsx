@@ -4,6 +4,7 @@ import Script from "next/script";
 import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { trackAnalyticsEvent } from "@/lib/analytics";
+import { STORE_PHONES, WHOLESALE_PHONE, CONTACT_EMAIL } from "@/config/business";
 
 import styles from "./ContactForm.module.css";
 
@@ -95,6 +96,10 @@ const ContactForm = () => {
             email: formData.get("email") as string,
             message: formData.get("message") as string,
             honeypot: formData.get("honeypot") as string,
+            company: (formData.get("company") as string) || "",
+            phone: (formData.get("phone") as string) || "",
+            businessType: (formData.get("businessType") as string) || "",
+            products: (formData.get("products") as string) || "",
             recaptchaToken,
         };
 
@@ -115,7 +120,8 @@ const ContactForm = () => {
 
             setSubmitStatus({
                 type: "success",
-                message: "Thank you! Your message has been sent. We'll get back to you soon.",
+                message:
+                    "Thank you! Your request has been sent. Our sales team will get back to you soon.",
             });
             trackAnalyticsEvent("contact_form_submit", { status: "success" });
             formRef.current?.reset();
@@ -138,11 +144,18 @@ const ContactForm = () => {
     };
 
     return (
-        <section className={styles.section}>
+        <section id="quote" className={styles.section}>
             <div className={styles.inner}>
                 <div className={styles.details}>
-                    <p className={styles.eyebrow}>Visit</p>
-                    <h2>Find us in Santa Clara.</h2>
+                    <p className={styles.eyebrow}>Wholesale sales</p>
+                    <h2>Talk to our sales team.</h2>
+
+                    <div className={styles.contactLinks}>
+                        <a href={WHOLESALE_PHONE.href}>{WHOLESALE_PHONE.display}</a>
+                        <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+                    </div>
+
+                    <p className={`${styles.eyebrow} ${styles.storeEyebrow}`}>Factory store</p>
 
                     <address>
                         1002 Monroe Street
@@ -166,12 +179,11 @@ const ContactForm = () => {
                     </div>
 
                     <div className={styles.contactLinks}>
-                        <a href="tel:+14086093146">(408) 609-3146</a>
-                        <a href="tel:+14082907777">(408) 290-7777</a>
-
-                        <a href="mailto:contact@whatcoffeeandbakery.com">
-                            contact@whatcoffeeandbakery.com
-                        </a>
+                        {STORE_PHONES.map((phone) => (
+                            <a key={phone.href} href={phone.href}>
+                                {phone.display}
+                            </a>
+                        ))}
                     </div>
                 </div>
 
@@ -186,12 +198,14 @@ const ContactForm = () => {
                     className={styles.form}
                 >
                     <div>
-                        <h2>Send a message.</h2>
+                        <h2>Request a wholesale quote.</h2>
                         <p className={styles.intro}>
-                            Have a question about catering, hosting an event, or our menu? Leave us
-                            a note.
+                            Tell us about your business and what you need. We&apos;ll reply with
+                            pricing and our current catalog.
                         </p>
-                        <p className={styles.requiredNote}>All fields are required.</p>
+                        <p className={styles.requiredNote}>
+                            Name, email and your request are required.
+                        </p>
                     </div>
 
                     {submitStatus.type && (
@@ -227,14 +241,52 @@ const ContactForm = () => {
                     </label>
 
                     <label>
+                        <span>Company</span>
+                        <input
+                            type="text"
+                            name="company"
+                            autoComplete="organization"
+                            maxLength={200}
+                        />
+                    </label>
+
+                    <label>
                         <span>Email</span>
                         <input type="email" name="email" autoComplete="email" required />
                     </label>
 
                     <label>
-                        <span>Message</span>
+                        <span>Phone</span>
+                        <input type="tel" name="phone" autoComplete="tel" maxLength={40} />
+                    </label>
+
+                    <label>
+                        <span>Business type</span>
+                        <select name="businessType" defaultValue="">
+                            <option value="">Choose one</option>
+                            <option>Hotel</option>
+                            <option>Office</option>
+                            <option>Café or market</option>
+                            <option>Caterer or event</option>
+                            <option>Other</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        <span>Products you need</span>
+                        <input
+                            type="text"
+                            name="products"
+                            placeholder="Lunch boxes, croissants, holiday cookies…"
+                            maxLength={200}
+                        />
+                    </label>
+
+                    <label>
+                        <span>Your request</span>
                         <textarea
                             name="message"
+                            placeholder="Quantities, delivery days and start date"
                             rows={6}
                             minLength={10}
                             maxLength={3000}
@@ -247,14 +299,14 @@ const ContactForm = () => {
                     ) : null}
 
                     <p className={styles.privacyNotice}>
-                        By submitting, you agree that What Coffee may use your name, email, and
-                        message to respond to your request, as described in our{" "}
+                        By submitting, you agree that WhatCoffee may use the details you share to
+                        respond to your request, as described in our{" "}
                         <Link href="/privacy">Privacy Policy</Link>. Please do not include payment,
                         medical, or other sensitive information.
                     </p>
 
                     <button type="submit" disabled={isSubmitting}>
-                        {isSubmitting ? "Sending…" : "Send message"}
+                        {isSubmitting ? "Sending…" : "Send request"}
                     </button>
                 </form>
             </div>

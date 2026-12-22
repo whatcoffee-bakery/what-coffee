@@ -5,15 +5,13 @@ import Link from "next/link";
 import { useEffect, useRef } from "react";
 
 import BubbleMenu from "@/components/react-bits/BubbleMenu";
+import { CLOVER_ORDER_URL } from "@/config/business";
 import styles from "./Header.module.css";
-
-const orderUrl = "https://www.clover.com/online-ordering/whatcoffee-santa-clara";
 
 const navItems = [
     { label: "Home", href: "/" },
-    { label: "Menu", href: "/menu" },
-    { label: "Catering", href: "/catering-wholesale" },
-    { label: "About", href: "/about" },
+    { label: "Products", href: "/products" },
+    { label: "Factory", href: "/factory" },
     { label: "Gallery", href: "/gallery" },
     { label: "Contact", href: "/contact" },
 ];
@@ -28,19 +26,14 @@ const mobileItems = [
         ariaLabel: "Home",
     },
     {
-        label: "menu",
-        href: "/menu",
-        ariaLabel: "Menu",
+        label: "products",
+        href: "/products",
+        ariaLabel: "Wholesale products",
     },
     {
-        label: "catering",
-        href: "/catering-wholesale",
-        ariaLabel: "Catering and wholesale",
-    },
-    {
-        label: "about",
-        href: "/about",
-        ariaLabel: "About What Coffee",
+        label: "factory",
+        href: "/factory",
+        ariaLabel: "Our factory",
     },
     {
         label: "gallery",
@@ -48,9 +41,14 @@ const mobileItems = [
         ariaLabel: "Gallery",
     },
     {
+        label: "store",
+        href: CLOVER_ORDER_URL,
+        ariaLabel: "Order from the factory store",
+    },
+    {
         label: "contact",
         href: "/contact",
-        ariaLabel: "Contact What Coffee",
+        ariaLabel: "Contact WhatCoffee",
     },
 ].map((item) => ({
     ...item,
@@ -89,7 +87,7 @@ export default function Header() {
     return (
         <header className={styles.header}>
             <div ref={desktopNavRef} className={styles.desktopPill} data-scrolled="false">
-                <Link href="/" className={styles.logo} aria-label="What Coffee home">
+                <Link href="/" className={styles.logo} aria-label="WhatCoffee home">
                     <Image
                         src="/images/brand/logo-mark.png"
                         alt=""
@@ -109,14 +107,9 @@ export default function Header() {
                     </ul>
                 </nav>
 
-                <a
-                    href={orderUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={styles.orderLink}
-                >
-                    Order online
-                </a>
+                <Link href="/contact#quote" className={styles.orderLink}>
+                    Get a quote
+                </Link>
             </div>
 
             <BubbleMenu

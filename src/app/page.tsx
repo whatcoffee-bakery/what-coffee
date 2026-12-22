@@ -1,10 +1,15 @@
 import type { Metadata } from "next";
 
-import Hero from "@/app/home/components/Hero";
-import TopHits from "@/app/home/components/TopHits";
-import CraftBento from "@/app/home/components/CraftBento";
+import FactoryHero from "@/app/home/components/FactoryHero";
+import {
+    FactoryPeek,
+    FactoryStore,
+    FeaturedProducts,
+    WhoWeServe,
+} from "@/app/home/components/HomeWholesale";
 import Testimonials from "@/app/home/components/Testimonials";
-import Gallery from "@/app/home/components/Gallery";
+import OrderTerms from "@/components/wholesale/OrderTerms";
+import QuoteBand from "@/components/wholesale/QuoteBand";
 import { absoluteUrl } from "@/config/site";
 
 export const metadata: Metadata = {
@@ -16,11 +21,14 @@ export const metadata: Metadata = {
 export default function Home() {
     return (
         <>
-            <Hero />
-            <TopHits />
-            <CraftBento />
+            <FactoryHero />
+            <FeaturedProducts />
+            <WhoWeServe />
+            <FactoryPeek />
+            <OrderTerms />
+            <QuoteBand />
+            <FactoryStore />
             <Testimonials />
-            <Gallery />
         </>
     );
 }

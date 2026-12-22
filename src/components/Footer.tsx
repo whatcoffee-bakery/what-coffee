@@ -1,15 +1,16 @@
 import Link from "next/link";
 import { Instagram, Mail } from "lucide-react";
 
+import { CONTACT_EMAIL, STORE_PHONES, WHOLESALE_PHONE } from "@/config/business";
 import styles from "./Footer.module.css";
 
 const directionsUrl = "https://maps.app.goo.gl/k7j3PC34rzGNvbjWA";
 
 const footerLinks = [
     { label: "Home", href: "/" },
-    { label: "Menu", href: "/menu" },
-    { label: "Catering", href: "/catering-wholesale" },
-    { label: "About", href: "/about" },
+    { label: "Products", href: "/products" },
+    { label: "Factory", href: "/factory" },
+    { label: "Store menu", href: "/menu" },
     { label: "Gallery", href: "/gallery" },
     { label: "Contact", href: "/contact" },
     { label: "Privacy Policy", href: "/privacy" },
@@ -30,7 +31,7 @@ export default function Footer() {
             <div className={styles.shell}>
                 <div className={styles.inner}>
                     <div className={styles.topRow}>
-                        <span className={styles.brand}>What Coffee</span>
+                        <span className={styles.brand}>WhatCoffee</span>
 
                         <nav aria-label="Footer navigation">
                             <ul className={styles.navList}>
@@ -45,27 +46,34 @@ export default function Footer() {
 
                     <div className={styles.infoRow}>
                         <section>
-                            <h2>Visit</h2>
+                            <h2>Wholesale</h2>
+                            <a href={WHOLESALE_PHONE.href}>{WHOLESALE_PHONE.display}</a>
+                            <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+                            <Link href="/contact#quote">Request a quote</Link>
+                        </section>
+
+                        <section>
+                            <h2>Factory store</h2>
                             <a href={directionsUrl} target="_blank" rel="noopener noreferrer">
                                 1002 Monroe Street
                                 <br />
                                 Santa Clara, CA 95050
                             </a>
-                            <a href="tel:+14086093146">(408) 609-3146</a>
-                            <a href="tel:+14082907777">(408) 290-7777</a>
-                            <a href="mailto:contact@whatcoffeeandbakery.com">
-                                contact@whatcoffeeandbakery.com
-                            </a>
+                            {STORE_PHONES.map((phone) => (
+                                <a key={phone.href} href={phone.href}>
+                                    {phone.display}
+                                </a>
+                            ))}
                         </section>
 
                         <section>
-                            <h2>Opening hours</h2>
+                            <h2>Store hours</h2>
                             <p>Mon – Thu&nbsp;&nbsp; 7:30 AM – 5 PM</p>
                             <p>Fri &nbsp;&nbsp; 7:30 AM – 7 PM</p>
                             <p>Sat - Sunday&nbsp;&nbsp; 8 AM – 7 PM</p>
                         </section>
 
-                        <div className={styles.socials} aria-label="Follow What Coffee">
+                        <div className={styles.socials} aria-label="Follow WhatCoffee">
                             <a
                                 href="https://www.instagram.com/whatcoffeeandbakery/"
                                 target="_blank"
@@ -84,7 +92,7 @@ export default function Footer() {
                             </a>
                             <a
                                 href="mailto:contact@whatcoffeeandbakery.com"
-                                aria-label="Email What Coffee"
+                                aria-label="Email WhatCoffee"
                             >
                                 <Mail aria-hidden="true" />
                             </a>

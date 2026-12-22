@@ -4,7 +4,7 @@ export const SOCIAL_IMAGE = {
     url: `${SITE_URL}/images/site/interiors/coffee-santa-clara-main.jpeg`,
     width: 1200,
     height: 630,
-    alt: "What Coffee - Artisan Coffee Shop",
+    alt: "WhatCoffee - Wholesale Bakery & Coffee Roaster",
 };
 
 export function absoluteUrl(path = "/"): string {
