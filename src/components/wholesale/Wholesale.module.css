@@ -299,7 +299,7 @@
     margin: 0;
     overflow: hidden;
     border-radius: var(--radius);
-    background: #e9dfd3;
+    background: #ececeb;
 }
 
 .productPhoto img {
@@ -503,6 +503,42 @@
     text-transform: uppercase;
 }
 
+/* ---------- Photo band ---------- */
+
+.photoBand {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(0.75rem, 1.5vw, 1.25rem);
+}
+
+.photoBand figure {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    margin: 0;
+    overflow: hidden;
+    border-radius: var(--radius);
+    background: #dcdcdc;
+}
+
+.photoBand img {
+    object-fit: cover;
+}
+
+.photoBand figcaption,
+.mosaic figcaption {
+    position: absolute;
+    bottom: 0.9rem;
+    left: 0.9rem;
+    padding: 0.35rem 0.8rem;
+    border-radius: 999px;
+    background: rgba(20, 20, 22, 0.72);
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
 /* ---------- Terms ---------- */
 
 .terms {
@@ -635,6 +671,10 @@
     .bandMedia {
         min-height: 220px;
         order: -1;
+    }
+
+    .photoBand {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .mosaic {

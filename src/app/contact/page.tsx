@@ -27,7 +27,7 @@ export default function Contact() {
                 eyebrow="Contact sales"
                 title="Let's set up your wholesale order."
                 text="Tell us what your kitchen, lobby or team needs. Our sales team replies with pricing, delivery days and our current catalog."
-                image="/images/wholesale/hero-dough.jpg"
+                image="/images/wholesale/hero-contact.jpg"
                 imagePosition="center 50%"
             />
             <ContactForm />

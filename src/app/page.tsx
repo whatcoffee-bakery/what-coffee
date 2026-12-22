@@ -9,6 +9,7 @@ import {
     WhoWeServe,
 } from "@/app/home/components/HomeWholesale";
 import OrderTerms from "@/components/wholesale/OrderTerms";
+import PhotoBand from "@/components/wholesale/PhotoBand";
 import QuoteBand from "@/components/wholesale/QuoteBand";
 import WholesaleHero from "@/components/wholesale/WholesaleHero";
 import styles from "@/components/wholesale/Wholesale.module.css";
@@ -28,8 +29,8 @@ export default function Home() {
                 eyebrow="Wholesale bakery & roastery · Santa Clara"
                 title="Fresh pastries and coffee, baked for your business."
                 text="WhatCoffee is a bakery and coffee roasting factory. We supply hotels, offices and cafés with croissants, lunch boxes, holiday cookies and house-roasted coffee."
-                image="/images/wholesale/hero-products.jpg"
-                imagePosition="70% 50%"
+                image="/images/wholesale/hero-home.jpg"
+                imagePosition="center 55%"
                 facts={[
                     { title: "Baked every morning", text: "In our own production kitchen" },
                     { title: "Delivered daily", text: "Standing orders, $150 minimum" },
@@ -46,8 +47,34 @@ export default function Home() {
                     </Link>
                 </div>
             </WholesaleHero>
-            <FeaturedProducts />
             <FactoryProcess />
+            <FeaturedProducts />
+            <PhotoBand
+                eyebrow="Inside our kitchen"
+                title="Made fresh in our Santa Clara factory."
+                photos={[
+                    {
+                        src: "/images/wholesale/f-macarons-tray.jpg",
+                        alt: "A full tray of macarons",
+                        caption: "Macarons",
+                    },
+                    {
+                        src: "/images/wholesale/f-danish-savory.jpg",
+                        alt: "Savory danish shaped on a tray",
+                        caption: "Savory danish",
+                    },
+                    {
+                        src: "/images/wholesale/f-swirls.jpg",
+                        alt: "Chocolate swirl pastries on a tray",
+                        caption: "Chocolate swirls",
+                    },
+                    {
+                        src: "/images/wholesale/f-laminated.jpg",
+                        alt: "Laminated pastry dough",
+                        caption: "Laminated dough",
+                    },
+                ]}
+            />
             <WhoWeServe />
             <OrderTerms />
             <QuoteBand />

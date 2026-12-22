@@ -13,7 +13,7 @@ interface QuoteBandProps {
 export default function QuoteBand({
     title = "Tell us what you need. We'll send a quote.",
     text = "Share your products, head count or daily quantities. Our sales team replies with pricing, delivery days and our current catalog.",
-    image = "/images/wholesale/pastries-cover.jpg",
+    image = "/images/wholesale/f-macarons-three.jpg",
 }: QuoteBandProps) {
     return (
         <section className={styles.section} aria-label="Request a quote">

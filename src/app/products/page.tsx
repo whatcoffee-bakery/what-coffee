@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import OrderTerms from "@/components/wholesale/OrderTerms";
+import PhotoBand from "@/components/wholesale/PhotoBand";
 import ProductCard from "@/components/wholesale/ProductCard";
 import QuoteBand from "@/components/wholesale/QuoteBand";
 import WholesaleHero from "@/components/wholesale/WholesaleHero";
@@ -34,7 +35,7 @@ export default function ProductsPage() {
                 eyebrow="Wholesale products"
                 title="Baked fresh for hotels, offices and cafés."
                 text="Everything here is made in our Santa Clara factory and delivered daily. Pricing depends on volume, so ask us for a quote and our current catalog."
-                image="/images/wholesale/hero-swirls.jpg"
+                image="/images/wholesale/hero-studio.jpg"
                 imagePosition="center 50%"
             >
                 <div className={styles.actions}>
@@ -79,6 +80,32 @@ export default function ProductsPage() {
                 </div>
             </section>
 
+            <PhotoBand
+                eyebrow="Made by our team"
+                title="Every product starts in our own kitchen."
+                photos={[
+                    {
+                        src: "/images/wholesale/f-danish-rack.jpg",
+                        alt: "Trays of danish ready to bake",
+                        caption: "Danish",
+                    },
+                    {
+                        src: "/images/wholesale/f-pain-choc.jpg",
+                        alt: "Pain au chocolat shaped by hand",
+                        caption: "Pain au chocolat",
+                    },
+                    {
+                        src: "/images/wholesale/f-macarons-sprinkle.jpg",
+                        alt: "A tray of sprinkle macarons",
+                        caption: "Macarons",
+                    },
+                    {
+                        src: "/images/wholesale/f-roll.jpg",
+                        alt: "A cinnamon roll before baking",
+                        caption: "Rolls",
+                    },
+                ]}
+            />
             <OrderTerms />
             <QuoteBand />
         </div>

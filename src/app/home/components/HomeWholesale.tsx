@@ -62,7 +62,7 @@ export function FactoryProcess() {
                     <div className={styles.mosaic}>
                         <figure>
                             <Image
-                                src="/images/wholesale/prod-pain-choc.jpg"
+                                src="/images/wholesale/f-pain-choc.jpg"
                                 alt="Pain au chocolat shaped by hand in the WhatCoffee kitchen"
                                 fill
                                 sizes="(max-width: 820px) 100vw, 30vw"
@@ -71,7 +71,7 @@ export function FactoryProcess() {
                         </figure>
                         <figure>
                             <Image
-                                src="/images/wholesale/prod-danish-stack.jpg"
+                                src="/images/wholesale/f-danish-rack.jpg"
                                 alt="Trays of danish ready to bake"
                                 fill
                                 sizes="(max-width: 820px) 50vw, 20vw"
@@ -79,7 +79,7 @@ export function FactoryProcess() {
                         </figure>
                         <figure>
                             <Image
-                                src="/images/wholesale/roaster.jpg"
+                                src="/images/wholesale/f-roaster.jpg"
                                 alt="The WhatCoffee coffee roaster"
                                 fill
                                 sizes="(max-width: 820px) 50vw, 20vw"
@@ -87,7 +87,7 @@ export function FactoryProcess() {
                         </figure>
                         <figure>
                             <Image
-                                src="/images/wholesale/prod-macarons-oven.jpg"
+                                src="/images/wholesale/f-macarons-sprinkle.jpg"
                                 alt="A tray of macarons fresh from the oven"
                                 fill
                                 sizes="(max-width: 820px) 50vw, 20vw"
@@ -95,8 +95,8 @@ export function FactoryProcess() {
                         </figure>
                         <figure>
                             <Image
-                                src="/images/wholesale/prod-laminated.jpg"
-                                alt="Laminated pastry dough"
+                                src="/images/wholesale/f-macarons-three.jpg"
+                                alt="Three trays of macarons"
                                 fill
                                 sizes="(max-width: 820px) 50vw, 20vw"
                             />
@@ -160,7 +160,7 @@ export function FactoryStore() {
                 <div className={`${styles.split} ${styles.splitReverse}`}>
                     <figure className={styles.splitMedia}>
                         <Image
-                            src="/images/site/interiors/coffee-santa-clara-1.jpeg"
+                            src="/images/wholesale/f-store.jpg"
                             alt="The WhatCoffee factory store on Monroe Street"
                             fill
                             sizes="(max-width: 820px) 100vw, 50vw"

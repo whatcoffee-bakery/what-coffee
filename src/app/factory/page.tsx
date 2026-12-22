@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 
+import PhotoBand from "@/components/wholesale/PhotoBand";
 import QuoteBand from "@/components/wholesale/QuoteBand";
 import WholesaleHero from "@/components/wholesale/WholesaleHero";
 import styles from "@/components/wholesale/Wholesale.module.css";
@@ -50,7 +51,7 @@ export default function FactoryPage() {
                 eyebrow="Our factory"
                 title="Made in batches, every day."
                 text="WhatCoffee is a bakery and coffee roasting factory on Monroe Street in Santa Clara. We bake for hotels, offices, cafés and caterers."
-                image="/images/wholesale/hero-macarons.jpg"
+                image="/images/wholesale/hero-factory.jpg"
                 imagePosition="center 55%"
             >
                 <div className={styles.actions}>
@@ -80,7 +81,7 @@ export default function FactoryPage() {
                     <div className={styles.mosaic}>
                         <figure>
                             <Image
-                                src="/images/wholesale/prod-danish-stack.jpg"
+                                src="/images/wholesale/f-danish-rack.jpg"
                                 alt="Racks of danish pastries in the WhatCoffee kitchen"
                                 fill
                                 sizes="(max-width: 820px) 100vw, 40vw"
@@ -89,16 +90,16 @@ export default function FactoryPage() {
                         </figure>
                         <figure>
                             <Image
-                                src="/images/wholesale/prod-pain-choc.jpg"
-                                alt="Pain au chocolat ready for the oven"
+                                src="/images/wholesale/f-kitchen.jpg"
+                                alt="The WhatCoffee production kitchen with ovens"
                                 fill
                                 sizes="(max-width: 820px) 50vw, 30vw"
                             />
-                            <figcaption>Pain au chocolat</figcaption>
+                            <figcaption>Production kitchen</figcaption>
                         </figure>
                         <figure>
                             <Image
-                                src="/images/wholesale/hero-three-trays.jpg"
+                                src="/images/wholesale/f-macarons-three.jpg"
                                 alt="Three trays of macarons"
                                 fill
                                 sizes="(max-width: 820px) 50vw, 30vw"
@@ -107,7 +108,7 @@ export default function FactoryPage() {
                         </figure>
                         <figure>
                             <Image
-                                src="/images/wholesale/prod-laminated.jpg"
+                                src="/images/wholesale/f-laminated.jpg"
                                 alt="Laminated pastry dough being prepared"
                                 fill
                                 sizes="(max-width: 820px) 50vw, 30vw"
@@ -116,7 +117,7 @@ export default function FactoryPage() {
                         </figure>
                         <figure>
                             <Image
-                                src="/images/wholesale/prod-danish-shaped.jpg"
+                                src="/images/wholesale/f-danish-savory.jpg"
                                 alt="Savory danish shaped on a tray"
                                 fill
                                 sizes="(max-width: 820px) 50vw, 30vw"
@@ -152,12 +153,39 @@ export default function FactoryPage() {
                 </div>
             </section>
 
+            <PhotoBand
+                eyebrow="Fresh every day"
+                title="Hundreds of pieces, made by hand."
+                photos={[
+                    {
+                        src: "/images/wholesale/f-macarons-tray.jpg",
+                        alt: "A tray of vanilla macarons",
+                        caption: "Macarons",
+                    },
+                    {
+                        src: "/images/wholesale/f-swirls.jpg",
+                        alt: "Chocolate swirl pastries",
+                        caption: "Chocolate swirls",
+                    },
+                    {
+                        src: "/images/wholesale/f-pain-choc.jpg",
+                        alt: "Pain au chocolat ready for the oven",
+                        caption: "Pain au chocolat",
+                    },
+                    {
+                        src: "/images/wholesale/f-macarons-choc.jpg",
+                        alt: "A tray of chocolate macarons",
+                        caption: "Chocolate macarons",
+                    },
+                ]}
+            />
+
             <section className={styles.section} aria-labelledby="roastery-heading">
                 <div className={styles.container}>
                     <div className={styles.split}>
                         <figure className={styles.splitMedia}>
                             <Image
-                                src="/images/site/roastery/roaster-machine.jpeg"
+                                src="/images/wholesale/f-roaster.jpg"
                                 alt="The WhatCoffee coffee roaster"
                                 fill
                                 sizes="(max-width: 820px) 100vw, 50vw"
@@ -182,7 +210,7 @@ export default function FactoryPage() {
                 </div>
             </section>
 
-            <QuoteBand image="/images/wholesale/studio-croissant.jpg" />
+            <QuoteBand image="/images/wholesale/f-macarons-tray.jpg" />
         </div>
     );
 }
