@@ -119,8 +119,8 @@ export default function RootLayout({
                                 "/images/site/interiors/coffee-santa-clara-main.jpeg"
                             ),
                             url: SITE_URL,
-                            telephone: "+1-408-609-3146",
-                            email: "contact@whatcoffeeandbakery.com",
+                            telephone: "+1-669-289-3333",
+                            email: "sales@whatcoffeeandbakery.com",
                             address: {
                                 "@type": "PostalAddress",
                                 streetAddress: "1002 Monroe St",

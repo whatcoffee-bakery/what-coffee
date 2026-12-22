@@ -35,7 +35,7 @@ export default function ProductsPage() {
                 eyebrow="Wholesale products"
                 title="Baked fresh for hotels, offices and cafés."
                 text="Everything here is made in our Santa Clara factory and delivered daily. Pricing depends on volume, so ask us for a quote and our current catalog."
-                image="/images/wholesale/hero-studio.jpg"
+                image="/images/wholesale/hero-products-tray.jpg"
                 imagePosition="center 50%"
             >
                 <div className={styles.actions}>

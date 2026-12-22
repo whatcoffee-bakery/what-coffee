@@ -69,9 +69,9 @@ export default function Home() {
                         caption: "Chocolate swirls",
                     },
                     {
-                        src: "/images/wholesale/f-laminated.jpg",
-                        alt: "Laminated pastry dough",
-                        caption: "Laminated dough",
+                        src: "/images/wholesale/f-roast-pour.jpg",
+                        alt: "Fresh roasted coffee beans pouring from the roaster",
+                        caption: "Fresh roast",
                     },
                 ]}
             />

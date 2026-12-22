@@ -51,7 +51,7 @@ export default function FactoryPage() {
                 eyebrow="Our factory"
                 title="Made in batches, every day."
                 text="WhatCoffee is a bakery and coffee roasting factory on Monroe Street in Santa Clara. We bake for hotels, offices, cafés and caterers."
-                image="/images/wholesale/hero-factory.jpg"
+                image="/images/wholesale/hero-factory-ovens.jpg"
                 imagePosition="center 55%"
             >
                 <div className={styles.actions}>
@@ -90,12 +90,12 @@ export default function FactoryPage() {
                         </figure>
                         <figure>
                             <Image
-                                src="/images/wholesale/f-kitchen.jpg"
-                                alt="The WhatCoffee production kitchen with ovens"
+                                src="/images/wholesale/f-oven-proofer.jpg"
+                                alt="Rack oven and proofer in the WhatCoffee bakery"
                                 fill
                                 sizes="(max-width: 820px) 50vw, 30vw"
                             />
-                            <figcaption>Production kitchen</figcaption>
+                            <figcaption>Rack ovens</figcaption>
                         </figure>
                         <figure>
                             <Image
@@ -184,11 +184,16 @@ export default function FactoryPage() {
                 <div className={styles.container}>
                     <div className={styles.split}>
                         <figure className={styles.splitMedia}>
-                            <Image
-                                src="/images/wholesale/f-roaster.jpg"
-                                alt="The WhatCoffee coffee roaster"
-                                fill
-                                sizes="(max-width: 820px) 100vw, 50vw"
+                            <video
+                                className={styles.splitVideo}
+                                src="/images/wholesale/roast-cooling.mp4"
+                                poster="/images/wholesale/f-roast-cooling.jpg"
+                                autoPlay
+                                muted
+                                loop
+                                playsInline
+                                preload="metadata"
+                                aria-label="Fresh roasted coffee beans cooling in our roaster"
                             />
                         </figure>
                         <div>
@@ -209,6 +214,33 @@ export default function FactoryPage() {
                     </div>
                 </div>
             </section>
+
+            <PhotoBand
+                eyebrow="Our roastery"
+                title="Green beans in, fresh coffee out."
+                photos={[
+                    {
+                        src: "/images/wholesale/f-roaster-loring.jpg",
+                        alt: "Our Loring roaster with a team member at work",
+                        caption: "Roasting",
+                    },
+                    {
+                        src: "/images/wholesale/f-roaster-yellow.jpg",
+                        alt: "A coffee roaster behind glass",
+                        caption: "Roaster",
+                    },
+                    {
+                        src: "/images/wholesale/f-sorter.jpg",
+                        alt: "A bean sorting machine",
+                        caption: "Sorting",
+                    },
+                    {
+                        src: "/images/wholesale/f-roast-drum.jpg",
+                        alt: "Coffee beans turning in the roasting drum",
+                        caption: "In the drum",
+                    },
+                ]}
+            />
 
             <QuoteBand image="/images/wholesale/f-macarons-tray.jpg" />
         </div>

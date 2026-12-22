@@ -4,7 +4,7 @@ import Script from "next/script";
 import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { trackAnalyticsEvent } from "@/lib/analytics";
-import { STORE_PHONES, WHOLESALE_PHONE, CONTACT_EMAIL } from "@/config/business";
+import { WHOLESALE_PHONE, CONTACT_EMAIL } from "@/config/business";
 
 import styles from "./ContactForm.module.css";
 
@@ -176,14 +176,6 @@ const ContactForm = () => {
                             <span>Sat - Sunday</span>
                             <p>8 AM – 7 PM</p>
                         </div>
-                    </div>
-
-                    <div className={styles.contactLinks}>
-                        {STORE_PHONES.map((phone) => (
-                            <a key={phone.href} href={phone.href}>
-                                {phone.display}
-                            </a>
-                        ))}
                     </div>
                 </div>
 

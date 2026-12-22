@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Instagram, Mail } from "lucide-react";
 
-import { CONTACT_EMAIL, STORE_PHONES, WHOLESALE_PHONE } from "@/config/business";
+import { CONTACT_EMAIL, WHOLESALE_PHONE } from "@/config/business";
 import styles from "./Footer.module.css";
 
 const directionsUrl = "https://maps.app.goo.gl/k7j3PC34rzGNvbjWA";
@@ -59,11 +59,6 @@ export default function Footer() {
                                 <br />
                                 Santa Clara, CA 95050
                             </a>
-                            {STORE_PHONES.map((phone) => (
-                                <a key={phone.href} href={phone.href}>
-                                    {phone.display}
-                                </a>
-                            ))}
                         </section>
 
                         <section>
@@ -90,10 +85,7 @@ export default function Footer() {
                             >
                                 <TikTokIcon />
                             </a>
-                            <a
-                                href="mailto:contact@whatcoffeeandbakery.com"
-                                aria-label="Email WhatCoffee"
-                            >
+                            <a href={`mailto:${CONTACT_EMAIL}`} aria-label="Email WhatCoffee">
                                 <Mail aria-hidden="true" />
                             </a>
                         </div>

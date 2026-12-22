@@ -62,12 +62,12 @@ export function FactoryProcess() {
                     <div className={styles.mosaic}>
                         <figure>
                             <Image
-                                src="/images/wholesale/f-pain-choc.jpg"
-                                alt="Pain au chocolat shaped by hand in the WhatCoffee kitchen"
+                                src="/images/wholesale/f-roaster-loring.jpg"
+                                alt="Our roaster at work in the WhatCoffee roastery"
                                 fill
                                 sizes="(max-width: 820px) 100vw, 30vw"
                             />
-                            <figcaption>Shaped by hand</figcaption>
+                            <figcaption>Our roastery</figcaption>
                         </figure>
                         <figure>
                             <Image
@@ -79,8 +79,8 @@ export function FactoryProcess() {
                         </figure>
                         <figure>
                             <Image
-                                src="/images/wholesale/f-roaster.jpg"
-                                alt="The WhatCoffee coffee roaster"
+                                src="/images/wholesale/f-oven-room.jpg"
+                                alt="Rack ovens and proofer in the WhatCoffee bakery"
                                 fill
                                 sizes="(max-width: 820px) 50vw, 20vw"
                             />
@@ -95,8 +95,8 @@ export function FactoryProcess() {
                         </figure>
                         <figure>
                             <Image
-                                src="/images/wholesale/f-macarons-three.jpg"
-                                alt="Three trays of macarons"
+                                src="/images/wholesale/f-pain-choc.jpg"
+                                alt="Pain au chocolat shaped by hand"
                                 fill
                                 sizes="(max-width: 820px) 50vw, 20vw"
                             />

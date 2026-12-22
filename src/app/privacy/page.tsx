@@ -152,8 +152,8 @@ export default function PrivacyPolicy() {
                     <h2>Contact us</h2>
                     <p>
                         For questions about this policy or our privacy practices, email{" "}
-                        <a href="mailto:contact@whatcoffeeandbakery.com">
-                            contact@whatcoffeeandbakery.com
+                        <a href="mailto:sales@whatcoffeeandbakery.com">
+                            sales@whatcoffeeandbakery.com
                         </a>{" "}
                         or write to What Coffee Roastery &amp; Bakery, 1002 Monroe Street, Santa
                         Clara, CA 95050.
